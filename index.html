@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Knives Out — Menu</title>
+    <!-- Tailwind via CDN for quick preview -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Small safe guard for backdrop blur support on older browsers */
+      .backdrop-blur { backdrop-filter: blur(6px); }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-white to-blue-50 text-gray-800">
+    <div id="app"></div>
+
+    <script>
+      // Convert the original React component into a tiny static renderer
+      (function(){
+        const phone = '9999600817';
+        const address = 'Shop 22A, Ground Floor, Savitri Bhawan, Mukherjee Nagar, New Delhi';
+        const hours = '9 AM — 11 PM (Open all days)';
+        const menu = [
+          { id: 'veg-starters', title: 'Veg Starters', items: [ {name:'French Fries',price:'80'},{name:'Chilli Potato',price:'80'},{name:'Honey Chilli Potato',price:'120'},{name:'Crispy Paneer',price:'140'} ] },
+          { id: 'nonveg-starters', title: 'Non-Veg Starters', items: [ {name:'Chilli Chicken Dry',price:'140'},{name:'Chicken Manchurian Dry',price:'140'},{name:'Crispy Chicken',price:'150'} ] },
+          { id: 'veg-main', title: 'Veg Main Course & Noodles', items: [ {name:'Veg Fried Rice',price:'80'},{name:'Veg Manchurian Gravy',price:'120'},{name:'Hakka Noodles',price:'100'} ] },
+          { id: 'nonveg-main', title: 'Non-Veg Main Course & Rice', items: [ {name:'Chicken Fried Rice',price:'110'},{name:'Schezwan Chicken Rice',price:'120'},{name:'Chicken Gravy',price:'140'} ] },
+          { id: 'shakes', title: 'Shakes & Drinks', items: [ {name:'Cold Coffee',price:'70'},{name:'Chocolate Shake',price:'90'},{name:'Mango Smoothie',price:'80'} ] }
+        ];
+
+        function el(html){ const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+
+        const dom = el(`
+          <div>
+            <header class="shadow-md bg-white/60 backdrop-blur sticky top-0 z-50">
+              <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-600/10">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v6c0 2 2 3 4 3s4-1 4-3V3" stroke="#0369A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3v18" stroke="#0EA5A4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div>
+                      <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-blue-800">KNIVES OUT</h1>
+                      <p class="text-xs text-gray-500 -mt-1">Chinese • Indian • Snacks • Beverages</p>
+                    </div>
+                  </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                  <a href="#home" class="hover:text-blue-700">Home</a>
+                  <a href="#menu" class="hover:text-blue-700">Menu</a>
+                  <a href="#about" class="hover:text-blue-700">About</a>
+                  <a href="#contact" class="hover:text-blue-700">Contact</a>
+                  <a id="order-link" class="ml-4 inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg shadow" href="#">Order</a>
+                </nav>
+
+                <div class="md:hidden">
+                  <a id="order-link-mobile" class="inline-flex items-center gap-2 bg-blue-600 text-white px-3 py-2 rounded-md text-sm" href="#">Call</a>
+                </div>
+              </div>
+            </header>
+
+            <main>
+              <section id="home" class="relative">
+                <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-12 md:py-20">
+                    <div class="order-2 md:order-1">
+                      <h2 class="text-4xl md:text-5xl font-extrabold text-blue-900 leading-tight">Knives Out — Bold Flavors, Fast Service</h2>
+                      <p class="mt-4 text-gray-700 text-lg">Delicious Indian and Chinese street-style dishes made fresh. Quick delivery and cozy dine-in. Visit us in Mukherjee Nagar or call to order.</p>
+
+                      <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#menu" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-semibold shadow">View Menu</a>
+                        <a id="call-now" class="inline-block border border-blue-600 text-blue-700 px-5 py-3 rounded-lg font-semibold" href="#">Call Now</a>
+                      </div>
+
+                      <div class="mt-6 text-sm text-gray-500">
+                        <div><strong>Opening Hours:</strong> ${hours}</div>
+                        <div class="mt-1"><strong>Address:</strong> ${address}</div>
+                      </div>
+                    </div>
+
+                    <div class="order-1 md:order-2 flex justify-center md:justify-end">
+                      <div class="w-full max-w-md rounded-2xl shadow-lg overflow-hidden">
+                        <img src="assets/banner.png" alt="Knives Out Banner" class="w-full h-64 object-cover" onerror="this.style.opacity=.6; this.alt='Banner not found'" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="p-4 bg-white rounded-2xl shadow flex items-start gap-4"><div class="p-3 bg-blue-50 rounded-lg">🍽️</div><div><h4 class="font-semibold">Freshly Cooked</h4><p class="text-sm text-gray-500">Made to order — hot & fast.</p></div></div>
+                  <div class="p-4 bg-white rounded-2xl shadow flex items-start gap-4"><div class="p-3 bg-blue-50 rounded-lg">🚴</div><div><h4 class="font-semibold">Quick Delivery</h4><p class="text-sm text-gray-500">Free delivery within 1 km (as on banner).</p></div></div>
+                  <div class="p-4 bg-white rounded-2xl shadow flex items-start gap-4"><div class="p-3 bg-blue-50 rounded-lg">💳</div><div><h4 class="font-semibold">Easy Payment</h4><p class="text-sm text-gray-500">Cash, UPI & card accepted.</p></div></div>
+                </div>
+              </section>
+
+              <section id="menu" class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-12">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-2xl font-bold text-blue-900">Our Menu</h3>
+                  <div class="text-sm text-gray-500">Full menu available in images below</div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6" id="menu-cards"></div>
+
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <img src="assets/menu1.png" alt="menu page 1" class="w-full rounded-lg shadow h-64 object-cover" onerror="this.style.opacity=.6; this.alt='menu1 not found'" />
+                  <img src="assets/menu2.png" alt="menu page 2" class="w-full rounded-lg shadow h-64 object-cover" onerror="this.style.opacity=.6; this.alt='menu2 not found'" />
+                  <img src="assets/menu3.png" alt="menu page 3" class="w-full rounded-lg shadow h-64 object-cover" onerror="this.style.opacity=.6; this.alt='menu3 not found'" />
+                </div>
+              </section>
+
+              <section id="about" class="bg-white/60 py-12">
+                <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <h3 class="text-2xl font-bold text-blue-900">About Knives Out</h3>
+                    <p class="mt-4 text-gray-700">Knives Out brings together the best of Chinese and Indian street-style dishes — from hearty fried rice and noodles to tangy gravies and sizzling starters. We focus on bold flavors, fast service, and a friendly dining experience. Drop by for a quick meal or call to order.</p>
+
+                    <ul class="mt-4 text-sm text-gray-600 space-y-2"><li>• Open daily: ${hours}</li><li>• Address: ${address}</li><li>• Phone: ${phone}</li></ul>
+
+                    <div class="mt-6 flex gap-3"><a class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg" id="call-to-order" href="#">Call to Order</a>
+                    <a class="inline-block border border-blue-600 text-blue-700 px-4 py-2 rounded-lg" href="#" id="get-directions">Get Directions</a></div>
+                  </div>
+
+                  <div class="rounded-2xl overflow-hidden shadow-lg"><img src="assets/interior.png" alt="interior" class="w-full h-72 object-cover" onerror="this.style.opacity=.6; this.alt='interior not found'" /></div>
+                </div>
+              </section>
+
+              <footer id="contact" class="mt-8 bg-blue-900 text-white py-10">
+                <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div><h4 class="font-bold text-lg">Knives Out</h4><p class="text-sm mt-2">${address}</p><p class="text-sm mt-1">${hours}</p></div>
+                  <div><h4 class="font-semibold">Contact</h4><p class="mt-2">Phone: <a id="footer-phone" class="underline" href="#">${phone}</a></p><p class="mt-1">Email: <a href="mailto:knivesout@example.com" class="underline">knivesout@example.com</a></p></div>
+                  <div><h4 class="font-semibold">Follow Us</h4><div class="mt-3 flex gap-3"><a href="#" class="text-sm bg-white/10 px-3 py-2 rounded">Instagram</a><a href="#" class="text-sm bg-white/10 px-3 py-2 rounded">Facebook</a></div></div>
+                </div>
+                <div class="mt-8 text-center text-sm opacity-80">© <span id="year"></span> Knives Out — All rights reserved.</div>
+              </footer>
+            </main>
+          </div>
+        `);
+
+        // render menu cards
+        const menuCards = dom.querySelector('#menu-cards');
+        menu.forEach(cat => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl shadow p-5';
+          const itemsHtml = cat.items.map(it=>`<li class="flex items-center justify-between"><div class="text-sm"><div class="font-medium">${it.name}</div></div><div class="text-sm font-semibold">₹${it.price}</div></li>`).join('');
+          card.innerHTML = `<h4 class="font-semibold text-lg text-blue-800">${cat.title}</h4><ul class="mt-4 space-y-3">${itemsHtml}</ul>`;
+          menuCards.appendChild(card);
+        });
+
+        // wire phone links
+        dom.querySelectorAll('#order-link, #order-link-mobile, #call-now, #call-to-order, #footer-phone').forEach(a=>{
+          a.href = 'tel:' + phone;
+        });
+
+        // directions link
+        dom.querySelector('#get-directions').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+
+        // year
+        dom.querySelector('#year').textContent = new Date().getFullYear();
+
+        document.getElementById('app').appendChild(dom);
+      })();
+    </script>
+  </body>
+</html>
